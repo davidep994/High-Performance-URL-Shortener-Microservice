@@ -1,0 +1,34 @@
+services:
+  db-final:
+    image: postgres:16-alpine
+    container_name: postgres-final-99
+    ports:
+      - "5499:5432"
+    environment:
+      POSTGRES_USER: speed_user
+      POSTGRES_PASSWORD: speed_password
+      POSTGRES_DB: speed_db
+
+  cache-final:
+    image: redis:7-alpine
+    container_name: redis-final-99
+    ports:
+      - "6399:6379"
+
+  prometheus:
+    image: prom/prometheus
+    container_name: speed-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana
+    container_name: speed-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin

@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: "speed-demon-app"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      # host.docker.internal es la clave mágica para Windows/Mac
+      - targets: ["host.docker.internal:9999"]
